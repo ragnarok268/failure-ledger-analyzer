@@ -1,0 +1,13 @@
+{
+  "system": "job dispatcher",
+  "context": "A transient timeout caused the request to be replayed.",
+  "problem": "Retries are causing duplicate sends.",
+  "observed_behavior": "The same notification was sent twice and the second replay changed downstream counts.",
+  "expected_behavior": "A retry should resolve the original request without creating duplicate side effects.",
+  "trigger": "After a network timeout during the first attempt.",
+  "signals": [
+    "duplicate send",
+    "retry divergence",
+    "same request ran twice"
+  ]
+}

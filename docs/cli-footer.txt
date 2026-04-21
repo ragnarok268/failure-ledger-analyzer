@@ -1,0 +1,5 @@
+—
+Einherjar Labs • Failure Pattern Analysis
+If this helped but you're still stuck on a real issue:
+https://github.com/ragnarok268/failure-ledger-analyzer/issues
+https://x.com/EinherjarLabs

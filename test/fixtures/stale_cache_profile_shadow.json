@@ -1,0 +1,13 @@
+{
+  "system": "profile service + session cache",
+  "context": "Users update their public profile and then navigate across several pages.",
+  "problem": "The profile keeps snapping back to yesterday's data until a fresh login or hard refresh.",
+  "observed_behavior": "The write succeeds and the audit view shows the new profile, but most pages keep showing the old avatar and name until a fresh login fixes it.",
+  "expected_behavior": "Fresh profile data should appear consistently after the save completes.",
+  "trigger": "Immediately after the profile edit succeeds.",
+  "signals": [
+    "snaps back to yesterday",
+    "fresh login fixes it",
+    "stale"
+  ]
+}

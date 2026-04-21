@@ -1,0 +1,13 @@
+{
+  "system": "entitlement service + upload gate",
+  "context": "Support manually restored a customer after a billing hold was cleared.",
+  "problem": "The account page says the customer is active again, but the upload gate still behaves like the old hold exists.",
+  "observed_behavior": "Audit history shows the restore landed, the badge is green again, yet the action path keeps denying requests until some later sweep catches up.",
+  "expected_behavior": "Once service is restored, the visible status and enforcement path should agree.",
+  "trigger": "Right after support replayed the restore event.",
+  "signals": [
+    "restored but still blocked",
+    "looks restored but acts blocked",
+    "state mismatch"
+  ]
+}

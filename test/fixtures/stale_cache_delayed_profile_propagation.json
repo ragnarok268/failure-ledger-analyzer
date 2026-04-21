@@ -1,0 +1,14 @@
+{
+  "system": "profile-service",
+  "context": "The profile save succeeds immediately and the write audit updates first, but user-visible reads lag behind.",
+  "problem": "Most screens still read the old profile for a while after the save.",
+  "observed_behavior": "The editor confirms the change, but the header avatar and directory cards stay old until a hard refresh or later propagation catches up.",
+  "expected_behavior": "After a successful save, fresh profile reads should appear without waiting for refresh or delayed propagation.",
+  "trigger": "Profile save event.",
+  "signals": [
+    "old data persists",
+    "hard refresh fixes it",
+    "eventually catches up",
+    "stale read path"
+  ]
+}

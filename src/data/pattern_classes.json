@@ -1,0 +1,85 @@
+[
+  {
+    "failure_class": "STATE_MISMATCH",
+    "title": "State Mismatch",
+    "description": "Different components appear to believe different state is true after the same event.",
+    "common_hints": [
+      "accepted but still blocked",
+      "shows correct state but behaves like old state",
+      "shows logged in but behaves logged out",
+      "not synced"
+    ],
+    "investigation_focus": "Focus on whether post-update state is being interpreted consistently across decision and display layers."
+  },
+  {
+    "failure_class": "RETRY_DRIFT",
+    "title": "Retry Drift",
+    "description": "Retries or replays likely caused the same intent to be applied more than once.",
+    "common_hints": [
+      "duplicate sends",
+      "duplicate charges",
+      "replays",
+      "retry divergence"
+    ],
+    "investigation_focus": "Focus on whether repeated attempts are being recognized as the same intent or treated as new work."
+  },
+  {
+    "failure_class": "TOOL_LOOP",
+    "title": "Tool Loop",
+    "description": "An orchestrator appears stuck repeating the same tool or plan step without meaningful progress.",
+    "common_hints": [
+      "same tool repeated",
+      "planner stuck",
+      "no progress",
+      "infinite loop"
+    ],
+    "investigation_focus": "Focus on why repetition continues after the same step stops making progress."
+  },
+  {
+    "failure_class": "STALE_CACHE",
+    "title": "Stale Cache",
+    "description": "A cached or lagging read path is likely serving older data than the source of truth.",
+    "common_hints": [
+      "old data persists",
+      "refresh delay",
+      "restart fixes temporarily",
+      "cache inconsistency"
+    ],
+    "investigation_focus": "Focus on whether user-visible reads are lagging behind fresher writes."
+  },
+  {
+    "failure_class": "OUTPUT_MISMATCH",
+    "title": "Output Mismatch",
+    "description": "The produced output looks plausible but does not satisfy the real task or expectation.",
+    "common_hints": [
+      "looks valid but wrong",
+      "wrong format",
+      "task not satisfied",
+      "missed expectation"
+    ],
+    "investigation_focus": "Focus on whether the output is matching the real task goal or only a surface proxy."
+  },
+  {
+    "failure_class": "CONFIG_DESYNC",
+    "title": "Config Desync",
+    "description": "Different environments, versions, or flags appear to disagree about configuration.",
+    "common_hints": [
+      "works locally not prod",
+      "env mismatch",
+      "version mismatch",
+      "flag mismatch"
+    ],
+    "investigation_focus": "Focus on whether environments are applying materially different settings, versions, or flags."
+  },
+  {
+    "failure_class": "OTHER",
+    "title": "Other",
+    "description": "The evidence does not strongly match one of the current rule-based patterns.",
+    "common_hints": [
+      "unclear signal",
+      "mixed evidence",
+      "novel failure mode"
+    ],
+    "investigation_focus": "Focus on collecting narrower symptoms before forcing a named class."
+  }
+]

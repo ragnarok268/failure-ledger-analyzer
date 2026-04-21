@@ -1,0 +1,13 @@
+{
+  "system": "dashboard + cache layer",
+  "context": "Users update account settings and then reload the page.",
+  "problem": "Old data persists after the update until a hard refresh.",
+  "observed_behavior": "The page shows stale data for a while, and restarting the service fixes it temporarily.",
+  "expected_behavior": "Fresh state should be visible immediately after the write completes.",
+  "trigger": "After the settings update succeeds.",
+  "signals": [
+    "old data persists",
+    "restart fixes temporarily",
+    "cache inconsistency"
+  ]
+}

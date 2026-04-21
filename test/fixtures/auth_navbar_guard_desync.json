@@ -1,0 +1,14 @@
+{
+  "system": "web-auth",
+  "context": "The user completes SSO and the display state updates before every authorization layer catches up.",
+  "problem": "The navbar shows the user as signed in, but the route guard still acts like the user is logged out.",
+  "observed_behavior": "Profile chrome renders the signed-in avatar and account menu, but protected routes still redirect away from the dashboard.",
+  "expected_behavior": "Displayed session state and route authorization state should agree after SSO completes.",
+  "trigger": "SSO callback event.",
+  "signals": [
+    "shows logged in but behaves logged out",
+    "authenticated but blocked",
+    "display state and decision state diverge",
+    "auth state not synced across layers"
+  ]
+}

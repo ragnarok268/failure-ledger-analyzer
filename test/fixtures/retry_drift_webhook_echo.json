@@ -1,0 +1,13 @@
+{
+  "system": "order workflow + webhook consumer",
+  "context": "A timeout made the first attempt look uncertain, so the event got replayed.",
+  "problem": "What looked like one shipment confirmation turned into two downstream sends.",
+  "observed_behavior": "The first attempt appeared stuck, then a webhook replay landed twice and downstream counters moved as if two separate intents had happened.",
+  "expected_behavior": "The same shipment intent should resolve once even if the delivery path retries.",
+  "trigger": "After a network timeout during the first confirmation.",
+  "signals": [
+    "timeout turned into two",
+    "webhook replay landed twice",
+    "applied twice"
+  ]
+}

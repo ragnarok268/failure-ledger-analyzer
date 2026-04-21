@@ -1,0 +1,13 @@
+{
+  "system": "tool-calling agent",
+  "context": "The agent is trying to repair a failed step.",
+  "problem": "The planner keeps choosing the same tool with no progress.",
+  "observed_behavior": "Logs show the same tool call repeated again and again and the state never meaningfully changes.",
+  "expected_behavior": "The planner should try a different step or stop after repeated failure.",
+  "trigger": "A soft tool failure returns partial information.",
+  "signals": [
+    "same tool repeated",
+    "no progress",
+    "planner stuck"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "system": "report generator",
+  "context": "The system produces polished executive summaries from open-ended requests.",
+  "problem": "The report looks polished and complete, but it solves the wrong ask.",
+  "observed_behavior": "It returns valid sections and clean formatting, yet it answers the wrong question and summarizes background instead of the user's decision point.",
+  "expected_behavior": "The output should address the actual task, not just look well structured.",
+  "trigger": "After a broad but specific business question.",
+  "signals": [
+    "polished but wrong",
+    "answers the wrong question",
+    "right shape wrong meaning"
+  ]
+}

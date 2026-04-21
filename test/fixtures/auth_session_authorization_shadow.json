@@ -1,0 +1,14 @@
+{
+  "system": "session-service",
+  "context": "A fresh session exists, but one enforcement layer still reads older authorization state.",
+  "problem": "The session exists but authorization still denies dashboard access.",
+  "observed_behavior": "Session inspection says the user is authenticated, yet the dashboard gate keeps denying access like the user is still signed out.",
+  "expected_behavior": "One layer should not show the new session state while another still enforces the old state.",
+  "trigger": "Session refresh after login.",
+  "signals": [
+    "session exists but authorization denies",
+    "authenticated but blocked",
+    "correct state but old behavior",
+    "one layer shows the new state while another still enforces the old state"
+  ]
+}

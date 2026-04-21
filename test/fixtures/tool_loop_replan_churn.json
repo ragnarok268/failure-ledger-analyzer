@@ -1,0 +1,13 @@
+{
+  "system": "agent planner",
+  "context": "The agent is trying to recover from thin search results.",
+  "problem": "The assistant keeps reopening the same search tool and paraphrasing the same plan.",
+  "observed_behavior": "Each cycle says it will try one more search, reopens the same search tool, gets the same thin result, and never changes tack.",
+  "expected_behavior": "After repeated non-progress, the planner should stop looping on the same action.",
+  "trigger": "After the initial search result was incomplete.",
+  "signals": [
+    "reopens the same search tool",
+    "one more search",
+    "planner keeps circling"
+  ]
+}

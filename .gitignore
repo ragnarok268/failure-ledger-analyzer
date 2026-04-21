@@ -1,0 +1,6 @@
+node_modules/
+dist/
+outputs/
+*.log
+.tmp*
+audit-public-repo-report.txt

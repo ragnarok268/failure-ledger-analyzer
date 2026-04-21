@@ -1,0 +1,14 @@
+{
+  "system": "api-auth",
+  "context": "User logs in successfully but authorization state does not update everywhere.",
+  "problem": "Login succeeds but the app still behaves like the user is not fully signed in.",
+  "observed_behavior": "The session is created and the UI shows the user as logged in, but protected routes still deny access.",
+  "expected_behavior": "After login, both the displayed session state and route authorization state should allow dashboard access.",
+  "trigger": "Login event.",
+  "signals": [
+    "authenticated but blocked",
+    "shows logged in but behaves logged out",
+    "correct state but old behavior",
+    "auth state not synced across layers"
+  ]
+}

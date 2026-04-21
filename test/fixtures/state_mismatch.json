@@ -1,0 +1,13 @@
+{
+  "system": "payments + rate limiter",
+  "context": "A user hit a billing hold and paid to clear it.",
+  "problem": "Payment accepted but rate limit not cleared.",
+  "observed_behavior": "The account page shows the payment succeeded, but API calls are still blocked and the service behaves like the old limit is active.",
+  "expected_behavior": "Once payment is accepted, the account should be unblocked immediately.",
+  "trigger": "After the payment confirmation event arrived.",
+  "signals": [
+    "accepted but blocked",
+    "shows correct state but old behavior",
+    "not synced"
+  ]
+}

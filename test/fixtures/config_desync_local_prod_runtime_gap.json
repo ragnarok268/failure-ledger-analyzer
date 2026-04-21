@@ -1,0 +1,14 @@
+{
+  "system": "api-runtime",
+  "context": "The same build works on local dev, but production runs with a different runtime and flag combination.",
+  "problem": "Local smoke tests pass while production still behaves like an older config.",
+  "observed_behavior": "Developers can run the flow end to end, but the deployed container denies the same path and logs point to a different env and runtime setting.",
+  "expected_behavior": "Local and production should apply the same effective runtime settings and feature flags.",
+  "trigger": "After deployment of the same release.",
+  "signals": [
+    "works locally but not prod",
+    "different flag set",
+    "environment mismatch",
+    "runtime mismatch"
+  ]
+}

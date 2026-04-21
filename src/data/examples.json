@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Payment accepted but rate limit not cleared",
+    "expected_class": "STATE_MISMATCH",
+    "input": {
+      "system": "billing gateway",
+      "context": "A user paid to restore service after hitting a rate limit.",
+      "problem": "Payment accepted but rate limit not cleared.",
+      "observed_behavior": "The dashboard shows the payment succeeded, but requests are still blocked like the old state is active.",
+      "expected_behavior": "Successful payment should immediately restore service and remove the block.",
+      "trigger": "After billing confirmed the recovery purchase.",
+      "signals": [
+        "accepted but blocked",
+        "shows correct state but old behavior",
+        "not synced"
+      ]
+    }
+  },
+  {
+    "title": "Planner repeats the same tool",
+    "expected_class": "TOOL_LOOP",
+    "input": {
+      "system": "agent orchestrator",
+      "context": "A planning loop is trying to resolve a soft tool error.",
+      "problem": "The planner keeps choosing the same tool with no progress.",
+      "observed_behavior": "The same action is selected again and again without improving the state.",
+      "expected_behavior": "The planner should switch strategy, ask for help, or stop after repeated failure.",
+      "trigger": "A tool returns a recoverable error.",
+      "signals": [
+        "same tool repeated",
+        "no progress",
+        "planner stuck"
+      ]
+    }
+  },
+  {
+    "title": "Login succeeds but protected routes still deny access",
+    "expected_class": "STATE_MISMATCH",
+    "input": {
+      "system": "api-auth",
+      "context": "User logs in successfully but authorization state does not update everywhere.",
+      "problem": "Login succeeds but the app still behaves like the user is not fully signed in.",
+      "observed_behavior": "The session is created and the UI shows the user as logged in, but protected routes still deny access.",
+      "expected_behavior": "After login, both the displayed session state and route authorization state should allow dashboard access.",
+      "trigger": "Login event.",
+      "signals": [
+        "authenticated but blocked",
+        "shows logged in but behaves logged out",
+        "correct state but old behavior",
+        "auth state not synced across layers"
+      ]
+    }
+  }
+]

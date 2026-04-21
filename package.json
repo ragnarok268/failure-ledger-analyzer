@@ -1,0 +1,40 @@
+{
+  "name": "failure-ledger-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first deterministic AI/system failure classifier",
+  "main": "dist/index.js",
+  "bin": {
+    "failure-ledger-analyzer": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test --experimental-test-isolation=none dist/test/analyzer.test.js",
+    "analyze": "npm run build && node dist/index.js analyze",
+    "analyze:example": "npm run build && node dist/index.js analyze test/fixtures/state_mismatch.json",
+    "classes": "npm run build && node dist/index.js explain-classes",
+    "fixtures": "npm run build && node dist/index.js run-fixtures",
+    "e2e": "powershell -ExecutionPolicy Bypass -File .\\tools\\run-e2e-tests.ps1"
+  },
+  "keywords": [
+    "diagnostics",
+    "failure-analysis",
+    "cli",
+    "typescript",
+    "local-first"
+  ],
+  "author": "Einherjar Labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ragnarok268/failure-ledger-analyzer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ragnarok268/failure-ledger-analyzer/issues"
+  },
+  "homepage": "https://github.com/ragnarok268/failure-ledger-analyzer",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "typescript": "^5.6.3"
+  }
+}

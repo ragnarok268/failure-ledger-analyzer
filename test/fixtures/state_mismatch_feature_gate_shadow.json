@@ -1,0 +1,14 @@
+{
+  "system": "entitlement-gateway",
+  "context": "Billing restore completed and the account surfaces already reflect the new premium entitlement.",
+  "problem": "Premium export still gets blocked even though the account now looks upgraded.",
+  "observed_behavior": "The entitlement record and badge look current, yet the feature gate keeps enforcing the old plan when export is requested.",
+  "expected_behavior": "Once the entitlement update lands, the displayed plan state and feature-gate decision should agree and allow export.",
+  "trigger": "Entitlement upgrade event.",
+  "signals": [
+    "correct state but old behavior",
+    "display state and decision state diverge",
+    "still gated",
+    "state mismatch"
+  ]
+}

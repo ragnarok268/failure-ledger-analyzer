@@ -1,0 +1,13 @@
+{
+  "system": "api service",
+  "context": "A feature behaves differently between developer machines and production.",
+  "problem": "The feature works locally but not in prod.",
+  "observed_behavior": "The local environment succeeds, but production behaves differently and appears to use a mismatched flag set.",
+  "expected_behavior": "The same release should behave consistently across environments.",
+  "trigger": "After the latest deployment.",
+  "signals": [
+    "works locally but not prod",
+    "env mismatch",
+    "flag mismatch"
+  ]
+}

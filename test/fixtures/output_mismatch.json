@@ -1,0 +1,13 @@
+{
+  "system": "document generator",
+  "context": "The system produces a structured response for a user request.",
+  "problem": "The output looks valid but does not satisfy the actual task.",
+  "observed_behavior": "The result is well-formed JSON, but it answers the wrong thing and misses the requested requirement.",
+  "expected_behavior": "The output should satisfy the real task, not just pass a superficial format check.",
+  "trigger": "After a broad natural-language prompt.",
+  "signals": [
+    "looks valid but wrong",
+    "task not satisfied",
+    "wrong format"
+  ]
+}
